@@ -66,6 +66,12 @@ def design_chart_study(path, cfg, lookback=14, lead=7, buffer_km=50):
     if min(lookback, lead) < 1 or buffer_km <= 0:
         raise ValueError("Require positive history, lead and buffer")
     path = Path(path)
+    if not path.is_file():
+        raise FileNotFoundError(
+            "Missing real CoralWatch survey data. "
+            "Run 'python run_research.py coralwatch' to fetch and prepare it. "
+            "Reefactor will not create a fake survey table."
+        )
     surveys = chart_surveys(path)
     usable = surveys.filter(pl.col("qc") & (pl.col("hard_corals") >= 15) &
                             pl.col("local_survey_date").is_not_null() & (pl.col("survey_id") != ""))

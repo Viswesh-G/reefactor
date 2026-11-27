@@ -3,7 +3,7 @@ Reproducibility helpers shared by every entry script.
 
 Two tiny functions, used at the top of each run_*.py:
   - set_seed(seed)     : make Python/NumPy/PyTorch deterministic
-  - get_device(config) : pick cuda if available else cpu (from config, with fallback)
+  - get_device(config): use CUDA only when it is both requested and available; otherwise use CPU.
 
 Keeping these in one place means every experiment uses the *same* random seed
 and device, which is a basic requirement for a publishable ML result.

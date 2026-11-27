@@ -237,7 +237,7 @@ def compute_dhw_from_sst(
 
     Args:
         sst:              Shape (Time, H, W) — CONTINUOUS daily SST maps in °C.
-        climatology_mean: MMM (H, W) per-pixel, or scalar fallback.
+        climatology_mean: NOAA MMM as an (H, W) map, or a scalar only for direct unit tests.
         bleach_offset:    HotSpot gate defining stress onset (default 1°C NOAA).
         window_days:      Rolling window in days (default 84 = 12 weeks).
 

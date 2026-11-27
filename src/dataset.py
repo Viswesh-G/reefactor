@@ -94,8 +94,13 @@ class ReefDataset(Dataset):
         sst_train     = self.ds["sea_surface_temperature"].isel(time=slice(0, split_idx))
         self.sst_mean = float(sst_train.mean().values)
         self.sst_std  = float(sst_train.std().values)
-        if self.sst_std == 0:
-            self.sst_std = 1.0  # Safety guard against constant synthetic data
+        if not np.isfinite(self.sst_mean) or not np.isfinite(self.sst_std):
+            raise ValueError("Training SST contains no finite values")
+        if self.sst_std <= 1e-12:
+            raise ValueError(
+                "Training SST has zero or almost-zero variation; "
+                "this run cannot produce reliable normalized forecasts"
+            )
 
         # Store spatial dimensions for optional training patch crops.
         self.n_lat = self.ds.dims["lat"]

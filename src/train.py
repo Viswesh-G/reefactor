@@ -297,27 +297,3 @@ def count_parameters(model) -> int:
     total = sum(p.numel() for p in model.parameters() if p.requires_grad)
     print(f"  Trainable parameters: {total:,}")
     return total
-
-
-# -------------------------------------------------------
-# Smoke test: verifies model + physics setup is correct
-# -------------------------------------------------------
-if __name__ == "__main__":
-    print("Testing the model and physics initialization...")
-
-    model = SST_ConvLSTM(in_channels=1, hidden_dim=[32, 64], out_steps=3)
-
-    # Dummy batch: (Batch=2, Time=5 past days, Channels=1, H=16, W=16)
-    x_sst_dummy      = torch.rand(2, 5, 1, 16, 16)
-    y_true_sst_dummy  = torch.rand(2, 3, 1, 16, 16)
-    u_vel_dummy       = torch.rand(2, 3, 1, 16, 16) * 0.1
-    v_vel_dummy       = torch.rand(2, 3, 1, 16, 16) * 0.1
-
-    preds = model(x_sst_dummy)
-    print(f"Prediction output shape: {preds.shape}")  # Expected: (2, 3, 1, 16, 16)
-
-    physics_criterion = PhyLoss(K=500.0)
-    p_loss = physics_criterion(preds, u_vel_dummy, v_vel_dummy)
-    print(f"Initial Physics Loss: {p_loss.item():.6f}")
-
-    print("All modules OK. Ready for real NOAA data.")

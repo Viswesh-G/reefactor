@@ -1,5 +1,7 @@
 # Reefactor
 
+**New here? Start with [the beginner quick start](docs/QUICK_START.md).**
+
 Reefactor studies **Great Barrier Reef** coral bleaching through environmental observations, ocean
 transport, atmospheric forcing and physics-informed forecasting.
 

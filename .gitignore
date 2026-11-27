@@ -40,3 +40,6 @@ the-idea.md
 .venv311/
 .pytest_cache/
 .ruff_cache/
+
+# Generated command-center result records
+results/
